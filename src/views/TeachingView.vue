@@ -102,6 +102,7 @@ import { ref, onMounted } from 'vue'
 import Link from '@/components/PromptButton.vue'
 
 import backend from '@/composables/backend'
+import { authFetch } from '@/composables/auth'
 
 import { teachingBio } from '@/components/data/biographies.js'
 import { teachingDiary } from '@/components/data/teachingDiary.js'
@@ -121,7 +122,7 @@ const toggleCardTitle = (id) => {
 
 const fetchAppointments = async () => {
   try {
-    const response = await fetch(`${backend}/appointments`)
+    const response = await authFetch(`${backend}/appointments`)
 
     if (!response.ok) {
       throw new Error('Failed to fetch appointments')

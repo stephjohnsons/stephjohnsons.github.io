@@ -31,7 +31,16 @@
     </a>
   </header>
   <div :class="{ 'dark-mode': ui.isDark }">
-    <RouterView v-slot="{ Component }">
+    <!-- Every page except Classes and Tools (which have their own logins) is private -->
+    <SiteLock
+      v-if="siteLocked && !showMenu"
+      class="mx-4 mb-2 px-2"
+      @unlocked="unlocked = true"
+    />
+    <RouterView
+      v-else
+      v-slot="{ Component }"
+    >
       <Transition
         name="slide-fade"
         appear
@@ -59,14 +68,23 @@
 </template>
 
 <script setup>
-import { ref, watch } from "vue";
+import { ref, watch, computed } from "vue";
 import { RouterView, useRoute } from "vue-router";
 import MenuView from "@/views/MenuView.vue";
+import SiteLock from "@/components/SiteLock.vue";
 import { useUIStore } from "@/stores/ui";
+import { getRole } from "@/composables/auth";
 
 const showMenu = ref(false);
 const route = useRoute();
 const ui = useUIStore();
+
+// Pages that stay reachable without the site password
+const OPEN_ROUTES = ["/classes", "/tools"];
+const unlocked = ref(getRole() === "admin");
+const siteLocked = computed(() =>
+  route.matched.length > 0 && !OPEN_ROUTES.includes(route.path) && !unlocked.value
+);
 
 window.addEventListener("focus", () => {
   if (route.path === "/tools") {
