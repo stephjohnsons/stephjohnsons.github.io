@@ -7,7 +7,6 @@
     "dev": "vite --host",
     "build": "vite build",
     "preview": "vite preview",
-    "test:e2e": "cypress run",
     "lint": "eslint . --ext .vue,.js,.jsx,.cjs,.mjs --fix --ignore-path .gitignore",
     "format": "prettier --write src/"
   },
@@ -31,9 +30,7 @@
     "@vitejs/plugin-vue": "^5.0.4",
     "@vue/eslint-config-prettier": "^8.0.0",
     "@vue/test-utils": "^2.4.5",
-    "cypress": "^13.7.0",
     "eslint": "^8.49.0",
-    "eslint-plugin-cypress": "^2.15.1",
     "eslint-plugin-vue": "^9.17.0",
     "jsdom": "^24.0.0",
     "prettier": "^3.0.3",
